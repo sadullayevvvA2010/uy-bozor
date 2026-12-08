@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish — UYBOZOR</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <header id="header"></header>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2 id="authTitle" data-i18n="auth.login">Kirish</h2>
+      <p class="subtitle" id="authSubtitle">UYBOZOR ga xush kelibsiz</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login" data-i18n="auth.login">Kirish</button>
+        <button class="auth-tab" data-tab="register" data-i18n="auth.register">Ro'yxatdan o'tish</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group" data-field="name" style="display:none">
+          <label data-i18n="auth.name">Ism</label>
+          <input type="text" name="name">
+        </div>
+        <div class="form-group">
+          <label data-i18n="auth.phone">Telefon</label>
+          <input type="tel" name="phone" required placeholder="+998 90 123 45 67">
+        </div>
+        <div class="form-group">
+          <label data-i18n="auth.password">Parol</label>
+          <input type="password" name="password" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="submitBtn" data-i18n="auth.loginBtn">Kirish</button>
+      </form>
+    </div>
+  </div>
+  <footer id="footer"></footer>
+  <script type="module" src="../assets/js/auth.js"></script>
+</body>
+</html>

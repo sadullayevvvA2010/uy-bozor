@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloqa — UYBOZOR</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <header id="header"></header>
+  <div class="form-container">
+    <div class="form-card">
+      <h1 style="font-size:24px;margin-bottom:8px" data-i18n="contact.title">Aloqa va yordam</h1>
+      <p style="color:var(--text-secondary);margin-bottom:24px" data-i18n="contact.subtitle">Savollaringiz bormi? Biz bilan bog'laning</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label data-i18n="contact.name">Ismingiz</label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="contact.email">Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="contact.message">Xabar</label>
+          <textarea name="message" required minlength="10"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="contact.send">Yuborish</button>
+      </form>
+
+      <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border);font-size:14px;color:var(--text-secondary)">
+        <p>📞 +998 71 200 00 00</p>
+        <p>✉️ info@uybozor.uz</p>
+        <p>📍 Toshkent, O'zbekiston</p>
+      </div>
+    </div>
+  </div>
+  <footer id="footer"></footer>
+  <script type="module">
+    import { renderHeader, renderFooter } from '../assets/js/app.js';
+    import { theme, lang } from '../assets/js/storage.js';
+    import { t, setLang, applyTranslations } from '../assets/js/i18n.js';
+    import { showToast } from '../assets/js/utils.js';
+
+    theme.init();
+    setLang(lang.get());
+    renderHeader();
+    renderFooter();
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      showToast(t('contact.sent'), 'success');
+      e.target.reset();
+    });
+
+    applyTranslations();
+  </script>
+</body>
+</html>

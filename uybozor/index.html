@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UYBOZOR — Zamonaviy uy-joy platformasi</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <header id="header"></header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 data-i18n="hero.title">O'zbekistonda uy topishning eng oson yo'li</h1>
+        <p data-i18n="hero.subtitle">Sotib oling, soting yoki ijaraga oling — barcha viloyatlardan minglab e'lonlar</p>
+
+        <div class="search-box">
+          <select id="heroType">
+            <option value="sale" data-i18n="filter.sale">Sotiladi</option>
+            <option value="rent" data-i18n="filter.rent">Ijaraga beriladi</option>
+          </select>
+          <select id="heroRegion"></select>
+          <select id="heroDistrict"><option value="" data-i18n="filter.allDistricts">Barcha tumanlar</option></select>
+          <button class="btn btn-primary" id="heroSearchBtn" data-i18n="common.search">Qidirish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASHHUR HUDUDLAR -->
+    <section class="section">
+      <h2 class="section-title" data-i18n="home.popularRegions">Mashhur hududlar</h2>
+      <div class="regions-grid" id="popularRegions"></div>
+    </section>
+
+    <!-- YANGI E'LONLAR -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="home.newListings">Yangi e'lonlar</h2>
+        <a href="pages/catalog.html" class="link" data-i18n="common.viewAll">Barchasini ko'rish →</a>
+      </div>
+      <div class="cards-grid" id="newListings"></div>
+    </section>
+
+    <!-- TAVSIYA ETILGAN -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="home.featured">Tavsiya etilgan uylar</h2>
+        <a href="pages/catalog.html" class="link" data-i18n="common.viewAll">Barchasini ko'rish →</a>
+      </div>
+      <div class="cards-grid" id="featuredListings"></div>
+    </section>
+
+    <!-- STATISTIKA -->
+    <section class="section stats-section">
+      <div class="stat-card"><h3 id="statTotal">0</h3><p data-i18n="home.statListings">E'lonlar</p></div>
+      <div class="stat-card"><h3>14</h3><p data-i18n="home.statRegions">Viloyatlar</p></div>
+      <div class="stat-card"><h3>100+</h3><p data-i18n="home.statDistricts">Tumanlar</p></div>
+      <div class="stat-card"><h3>24/7</h3><p data-i18n="home.statSupport">Qo'llab-quvvatlash</p></div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module">
+    import { initHome } from './assets/js/app.js';
+    document.addEventListener('DOMContentLoaded', initHome);
+  </script>
+</body>
+</html>

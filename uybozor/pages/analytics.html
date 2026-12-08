@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Narx tahlili — UYBOZOR</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <header id="header"></header>
+  <div class="section">
+    <h1 class="section-title">📊 Narx tahlili</h1>
+    <p style="color:var(--text-secondary);margin-bottom:24px">
+      O'zbekiston bo'ylab uy-joy narxlari tahlili (demo ma'lumotlar asosida)
+    </p>
+
+    <div class="filter-group" style="max-width:400px;margin-bottom:32px">
+      <label style="font-weight:600;font-size:14px;margin-bottom:6px;display:block">Viloyatni tanlang</label>
+      <select id="analyticsRegion" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)"></select>
+    </div>
+
+    <div id="analyticsContent"></div>
+  </div>
+  <footer id="footer"></footer>
+  <script type="module">
+    import { renderHeader, renderFooter } from '../assets/js/app.js';
+    import { theme, lang } from '../assets/js/storage.js';
+    import { setLang } from '../assets/js/i18n.js';
+    import { regions, getDistrictName } from '../data/regions.js';
+    import { getRegionStats, getDistrictBreakdown, getAveragePrice, getPricePerSqm } from '../assets/js/analytics.js';
+    import { formatPrice, escapeHtml } from '../assets/js/utils.js';
+
+    theme.init();
+    setLang(lang.get());
+    renderHeader();
+    renderFooter();
+
+    const sel = document.getElementById('analyticsRegion');
+    const content = document.getElementById('analyticsContent');
+    const currentLang = lang.get();
+
+    sel.innerHTML = `<option value="">Viloyatni tanlang</option>` +
+      regions.map(r => `<option value="${r.id}">${escapeHtml(r.name[currentLang])}</option>`).join('');
+
+    sel.addEventListener('change', () => {
+      if (!sel.value) {
+        content.innerHTML = '<div class="empty-state"><div class="empty-icon">📈</div><h3>Viloyatni tanlang</h3></div>';
+        return;
+      }
+      renderAnalytics(sel.value);
+    });
+
+    function renderAnalytics(regionId) {
+      const stats = getRegionStats(regionId, currentLang);
+      const avgApartmentSale = getAveragePrice(regionId, 'apartment', 'sale');
+      const avgHouseSale = getAveragePrice(regionId, 'house', 'sale');
+      const avgRent = getAveragePrice(regionId, 'apartment', 'rent');
+      const pricePerSqm = getPricePerSqm(regionId, 'apartment', 'sale');
+      const breakdown = getDistrictBreakdown(regionId);
+
+      content.innerHTML = `
+        <h2 style="font-size:22px;margin-bottom:20px">${escapeHtml(stats.regionName)}</h2>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px">
+          <div class="feature-item"><div class="feature-label">Jami e'lonlar</div><div class="feature-value" style="font-size:28px">${stats.total}</div></div>
+          <div class="feature-item"><div class="feature-label">Sotiladi</div><div class="feature-value" style="font-size:28px">${stats.forSale}</div></div>
+          <div class="feature-item"><div class="feature-label">Ijaraga</div><div class="feature-value" style="font-size:28px">${stats.forRent}</div></div>
+          <div class="feature-item"><div class="feature-label">1 m² o'rtacha</div><div class="feature-value" style="font-size:24px">${pricePerSqm ? formatPrice(pricePerSqm) : '—'}</div></div>
+        </div>
+
+        <h3 style="font-size:18px;margin-bottom:16px">Kvartira / Hovli / Ijara o'rtacha narxlari</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px">
+          <div class="stat-card" style="background:var(--bg-secondary);padding:24px;border-radius:12px;text-align:center">
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Kvartira (sotuv)</div>
+            <div style="font-size:24px;font-weight:800;color:var(--accent)">${avgApartmentSale ? formatPrice(avgApartmentSale) : '—'}</div>
+          </div>
+          <div class="stat-card" style="background:var(--bg-secondary);padding:24px;border-radius:12px;text-align:center">
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Hovli (sotuv)</div>
+            <div style="font-size:24px;font-weight:800;color:var(--accent)">${avgHouseSale ? formatPrice(avgHouseSale) : '—'}</div>
+          </div>
+          <div class="stat-card" style="background:var(--bg-secondary);padding:24px;border-radius:12px;text-align:center">
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Kvartira (ijara)</div>
+            <div style="font-size:24px;font-weight:800;color:var(--accent)">${avgRent ? formatPrice(avgRent) + '/oy' : '—'}</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:18px;margin-bottom:16px">Tumanlar bo'yicha</h3>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+          ${breakdown.length === 0 ? '<p style="padding:20px;color:var(--text-secondary)">Bu viloyatda ma\'lumot yo\'q</p>' :
+            breakdown.map(d => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border)">
+                <div>
+                  <div style="font-weight:600">${escapeHtml(getDistrictName(regionId, d.districtId, currentLang))}</div>
+                  <div style="font-size:12px;color:var(--text-secondary)">${d.count} ta e'lon</div>
+                </div>
+                <div style="font-weight:700;color:var(--accent)">${formatPrice(d.avgPrice)}</div>
+              </div>
+            `).join('')}
+        </div>
+
+        <div style="margin-top:24px;padding:16px;background:var(--bg-secondary);border-radius:8px;font-size:13px;color:var(--text-secondary)">
+          ⚠️ <strong>Eslatma:</strong> Bu tahlil faqat demo ma'lumotlarga asoslangan. Haqiqiy bozor statistikasi uchun rasmiy manbalarga murojaat qiling.
+        </div>
+      `;
+    }
+
+    sel.value = 'toshkent-city';
+    renderAnalytics('toshkent-city');
+  </script>
+</body>
+</html>

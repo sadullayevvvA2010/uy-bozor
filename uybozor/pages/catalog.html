@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uylar katalogi — UYBOZOR</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <header id="header"></header>
+  <div class="catalog-layout">
+    <aside class="filters" id="filters"></aside>
+    <main>
+      <div class="catalog-header">
+        <div class="results-count">
+          <strong id="resultCount">0</strong> <span data-i18n="catalog.found">topildi</span>
+        </div>
+        <select class="sort-select" id="sortSelect">
+          <option value="new" data-i18n="catalog.sortNew">Yangilari</option>
+          <option value="price-asc" data-i18n="catalog.sortPriceAsc">Narx: arzondan</option>
+          <option value="price-desc" data-i18n="catalog.sortPriceDesc">Narx: qimmatdan</option>
+          <option value="area" data-i18n="catalog.sortArea">Maydon</option>
+        </select>
+      </div>
+      <div class="cards-grid" id="catalogGrid"></div>
+    </main>
+  </div>
+  <footer id="footer"></footer>
+  <script type="module" src="../assets/js/catalog.js"></script>
+</body>
+</html>

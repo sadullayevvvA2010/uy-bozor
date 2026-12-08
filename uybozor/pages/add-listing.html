@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E'lon joylashtirish — UYBOZOR</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <header id="header"></header>
+  <div class="form-container">
+    <div class="form-card">
+      <h1 style="font-size:24px;margin-bottom:8px" data-i18n="add.title">E'lon joylashtirish</h1>
+      <p style="color:var(--text-secondary);margin-bottom:24px" data-i18n="add.subtitle">Uyingiz haqida ma'lumot kiriting</p>
+
+      <form id="listingForm">
+        <div class="form-group">
+          <label data-i18n="add.titleField">E'lon nomi <span class="required">*</span></label>
+          <input type="text" name="title" required minlength="5">
+          <div class="form-error" data-error="title"></div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="add.description">Tavsif</label>
+          <textarea name="description" rows="4"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="filter.type">E'lon turi <span class="required">*</span></label>
+            <select name="type" required>
+              <option value="sale" data-i18n="filter.sale">Sotiladi</option>
+              <option value="rent" data-i18n="filter.rent">Ijaraga beriladi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="filter.category">Uy turi <span class="required">*</span></label>
+            <select name="category" required>
+              <option value="apartment" data-i18n="option.apartment">Kvartira</option>
+              <option value="house" data-i18n="option.house">Hovli</option>
+              <option value="cottage" data-i18n="option.cottage">Kottej</option>
+              <option value="land" data-i18n="option.land">Yer uchastkasi</option>
+              <option value="newBuilding" data-i18n="option.newBuilding">Yangi qurilish</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="add.price">Narx <span class="required">*</span></label>
+            <input type="number" name="price" required min="0">
+            <div class="form-error" data-error="price"></div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="add.currency">Valyuta</label>
+            <select name="currency">
+              <option value="USD">USD ($)</option>
+              <option value="UZS">UZS (so'm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="filter.region">Viloyat <span class="required">*</span></label>
+            <select name="regionId" id="regionSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="filter.district">Tuman <span class="required">*</span></label>
+            <select name="districtId" id="districtSelect" required></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="filter.mahalla">Mahalla</label>
+            <select name="mahalla" id="mahallaSelect"></select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="filter.address">Manzil <span class="required">*</span></label>
+            <input type="text" name="address" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="add.rooms">Xonalar soni</label>
+            <input type="number" name="rooms" min="0" value="1">
+          </div>
+          <div class="form-group">
+            <label data-i18n="add.area">Maydon (m²) <span class="required">*</span></label>
+            <input type="number" name="area" required min="1">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="add.floor">Qavat</label>
+            <input type="number" name="floor" min="0" value="1">
+          </div>
+          <div class="form-group">
+            <label data-i18n="add.totalFloors">Qavatlar soni</label>
+            <input type="number" name="totalFloors" min="0" value="1">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="filter.condition">Uy holati</label>
+            <select name="condition">
+              <option value="new" data-i18n="option.new">Yangi</option>
+              <option value="secondary" data-i18n="option.secondary">Ikkilamchi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="filter.renovation">Ta'mir holati</label>
+            <select name="renovation">
+              <option value="none" data-i18n="option.none">Ta'mirsiz</option>
+              <option value="cosmetic" data-i18n="option.cosmetic">Kosmetik</option>
+              <option value="euro" data-i18n="option.euro">Yevro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="filter.furniture">Mebel</label>
+          <select name="furniture">
+            <option value="0" data-i18n="option.no">Yo'q</option>
+            <option value="1" data-i18n="option.yes">Ha</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Rasm URL (ixtiyoriy, vergul bilan)</label>
+          <input type="text" name="images" placeholder="https://...jpg, https://...jpg">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="add.sellerName">Sotuvchi ismi <span class="required">*</span></label>
+            <input type="text" name="sellerName" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="add.sellerPhone">Telefon <span class="required">*</span></label>
+            <input type="tel" name="sellerPhone" required placeholder="+998 90 123 45 67">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="history.back()" data-i18n="common.cancel">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add.submit">E'lonni joylashtirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer id="footer"></footer>
+  <script type="module" src="../assets/js/add-listing.js"></script>
+</body>
+</html>
